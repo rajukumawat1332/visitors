@@ -1,0 +1,22 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Allow bigger photo uploads (only works when PHP runs as an Apache module, which is the WAMP default)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 12M
+  php_value post_max_size 128M
+  php_value max_file_uploads 20
+  php_value memory_limit 512M
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 12M
+  php_value post_max_size 128M
+  php_value max_file_uploads 20
+  php_value memory_limit 512M
+</IfModule>
+
+<FilesMatch "^(config\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>
